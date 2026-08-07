@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { buildApiUrl, parseCollectionResponse } from '../lib/api'
 
-const resource = 'users'
-const endpoint = buildApiUrl(resource)
+const endpointPath = '/api/users/'
+const endpoint = buildApiUrl(endpointPath)
 
 function formatValue(value) {
   if (value === null || value === undefined) {

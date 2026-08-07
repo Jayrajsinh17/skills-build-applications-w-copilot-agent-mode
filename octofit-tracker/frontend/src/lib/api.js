@@ -4,12 +4,21 @@ export const codespaceName = typeof rawCodespaceName === 'string'
   ? rawCodespaceName.trim()
   : ''
 
-export const API_BASE_URL = codespaceName
-  ? `https://${codespaceName}-8000.app.github.dev/api`
-  : 'http://localhost:8000/api'
+export const API_ORIGIN = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev`
+  : 'http://localhost:8000'
+
+export const API_BASE_URL = `${API_ORIGIN}/api`
 
 export function buildApiUrl(resource) {
-  const normalizedResource = String(resource).replace(/^\/+|\/+$/g, '')
+  const rawResource = String(resource).trim()
+
+  if (rawResource.startsWith('/api/')) {
+    const normalizedPath = `/${rawResource.replace(/^\/+|\/+$/g, '')}/`
+    return `${API_ORIGIN}${normalizedPath}`
+  }
+
+  const normalizedResource = rawResource.replace(/^\/+|\/+$/g, '')
   return `${API_BASE_URL}/${normalizedResource}/`
 }
 
