@@ -1,0 +1,30 @@
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%);
+}
+
+.nav-pills .nav-link {
+  color: #1f4f6a;
+  border: 1px solid #bdd6e8;
+  background-color: #eff7fd;
+  font-weight: 600;
+}
+
+.nav-pills .nav-link.active {
+  background-color: #1f6d8f;
+  border-color: #1f6d8f;
+}
+
+.content-panel {
+  background: #ffffff;
+  border: 1px solid #d9e6ef;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 18px rgba(16, 53, 73, 0.08);
+}
+
+@media (max-width: 768px) {
+  .content-panel {
+    padding: 0.75rem;
+  }
+}
