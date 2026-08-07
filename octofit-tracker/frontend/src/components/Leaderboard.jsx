@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { buildApiUrl, parseCollectionResponse } from '../lib/api'
+import { parseCollectionResponse } from '../lib/api'
 
-const endpointPath = '/api/leaderboard/'
-const endpoint = buildApiUrl(endpointPath)
+const codespaceName = (import.meta.env.VITE_CODESPACE_NAME ?? '').trim()
+const codespaceEndpoint = `https://${codespaceName}-8000.app.github.dev/api/leaderboard/`
+const endpoint = codespaceName
+  ? codespaceEndpoint
+  : 'http://localhost:8000/api/leaderboard/'
 
 function formatValue(value) {
   if (value === null || value === undefined) {

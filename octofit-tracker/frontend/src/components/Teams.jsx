@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { buildApiUrl, parseCollectionResponse } from '../lib/api'
+import { parseCollectionResponse } from '../lib/api'
 
-const endpointPath = '/api/teams/'
-const endpoint = buildApiUrl(endpointPath)
+const codespaceName = (import.meta.env.VITE_CODESPACE_NAME ?? '').trim()
+const codespaceEndpoint = `https://${codespaceName}-8000.app.github.dev/api/teams/`
+const endpoint = codespaceName
+  ? codespaceEndpoint
+  : 'http://localhost:8000/api/teams/'
 
 function formatValue(value) {
   if (value === null || value === undefined) {
